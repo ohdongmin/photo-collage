@@ -1,0 +1,27 @@
+{
+  "name": "사진 콜라주 메이커",
+  "short_name": "콜라주",
+  "description": "광고 없이 무료로 사용하는 사진 콜라주 제작 도구",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#6366f1",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192' fill='%236366f1'><rect x='20' y='20' width='60' height='60' rx='8'/><rect x='112' y='20' width='60' height='60' rx='8'/><rect x='20' y='112' width='60' height='60' rx='8'/><rect x='112' y='112' width='60' height='60' rx='8'/></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' fill='%236366f1'><rect x='50' y='50' width='160' height='160' rx='20'/><rect x='302' y='50' width='160' height='160' rx='20'/><rect x='50' y='302' width='160' height='160' rx='20'/><rect x='302' y='302' width='160' height='160' rx='20'/></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["photo", "utilities"],
+  "lang": "ko",
+  "dir": "ltr"
+}

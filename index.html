@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>사진 콜라주 메이커 - 광고 없는 무료 콜라주 제작</title>
+    <meta name="description" content="광고 없이 무료로 사용할 수 있는 사진 콜라주 제작 도구. 여러 장의 사진을 아름다운 레이아웃으로 합쳐보세요.">
+
+    <!-- Mobile Optimization -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="사진 콜라주">
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236366f1'><rect x='3' y='3' width='7' height='7' rx='1'/><rect x='14' y='3' width='7' height='7' rx='1'/><rect x='3' y='14' width='7' height='7' rx='1'/><rect x='14' y='14' width='7' height='7' rx='1'/></svg>">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="3" width="7" height="7" rx="1" fill="currentColor" />
+                        <rect x="14" y="3" width="7" height="7" rx="1" fill="currentColor" />
+                        <rect x="3" y="14" width="7" height="7" rx="1" fill="currentColor" />
+                        <rect x="14" y="14" width="7" height="7" rx="1" fill="currentColor" />
+                    </svg>
+                    사진 콜라주 메이커
+                </h1>
+                <p class="tagline">광고 없이 무료로 만드는 나만의 콜라주</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Step 1: Upload Photos -->
+            <section class="step-section" id="upload-section">
+                <div class="step-header">
+                    <span class="step-number">1</span>
+                    <h2>사진 선택하기</h2>
+                </div>
+
+                <div class="upload-area" id="upload-area">
+                    <input type="file" id="file-input" accept="image/*" multiple hidden>
+                    <div class="upload-content">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M17 8L12 3L7 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M12 3V15" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        <h3>사진을 드래그하거나 클릭하세요</h3>
+                        <p>여러 장의 사진을 한 번에 업로드할 수 있습니다</p>
+                        <button class="btn-primary" id="upload-btn">사진 선택</button>
+                    </div>
+                </div>
+
+                <div class="photo-preview" id="photo-preview"></div>
+            </section>
+
+            <!-- Step 2: Choose Layout -->
+            <section class="step-section" id="layout-section" style="display: none;">
+                <div class="step-header">
+                    <span class="step-number">2</span>
+                    <h2>레이아웃 선택하기</h2>
+                </div>
+
+                <div class="layout-grid" id="layout-grid">
+                    <!-- Layout options will be generated dynamically -->
+                </div>
+            </section>
+
+            <!-- Step 3: Create Collage -->
+            <section class="step-section" id="collage-section" style="display: none;">
+                <div class="step-header">
+                    <span class="step-number">3</span>
+                    <h2>콜라주 편집하기</h2>
+                </div>
+
+                <div class="collage-editor">
+                    <div class="editor-toolbar">
+                        <div class="toolbar-group">
+                            <label for="spacing-slider">사진 간격:</label>
+                            <input type="range" id="spacing-slider" min="0" max="30" value="10" step="1">
+                            <span id="spacing-value">10px</span>
+                        </div>
+                        <div class="toolbar-group">
+                            <label for="bg-color">배경색:</label>
+                            <input type="color" id="bg-color" value="#ffffff">
+                        </div>
+                        <div class="toolbar-group">
+                            <label for="canvas-size">크기:</label>
+                            <select id="canvas-size">
+                                <option value="1080">정사각형 (1080x1080)</option>
+                                <option value="1920x1080">가로형 (1920x1080)</option>
+                                <option value="1080x1920">세로형 (1080x1920)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="canvas-container">
+                        <canvas id="collage-canvas"></canvas>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-secondary" id="back-btn">레이아웃 다시 선택</button>
+                        <button class="btn-primary" id="download-btn">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            콜라주 다운로드
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>광고 없이 무료로 사용하세요 ❤️</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
